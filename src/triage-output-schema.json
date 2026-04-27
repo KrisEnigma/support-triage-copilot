@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TriageOutput",
+  "type": "object",
+  "required": [
+    "ticket_id",
+    "priority",
+    "route",
+    "escalate",
+    "initial_response"
+  ],
+  "properties": {
+    "ticket_id": { "type": "string" },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "route": { "type": "string" },
+    "escalate": { "type": "boolean" },
+    "initial_response": { "type": "string" },
+    "reasoning_summary": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "support-triage-copilot",
+  "version": "0.1.0",
+  "description": "Ops Intelligence Engine — support triage wedge. Intake → classify → prioritize → route → escalate → explain.",
+  "main": "src/pipeline.js",
+  "scripts": {
+    "pipeline": "node src/pipeline.js",
+    "eval": "node src/eval.js",
+    "baseline": "node baseline/triage_session.js"
+  },
+  "dependencies": {
+    "openai": "^4.52.7"
+  }
+}

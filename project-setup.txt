@@ -1,0 +1,37 @@
+Support Triage Copilot / Ops Intelligence Engine - Working Setup
+
+Goal this week:
+1) Build manual baseline with 50 synthetic/public tickets.
+2) Build V1 triage pipeline.
+3) Compare baseline vs V1 and target >=30% triage time reduction.
+
+Strategic framing:
+- Internal wedge: support triage for SaaS B2B.
+- External positioning: Ops Intelligence Engine.
+- Why: prove a reusable operational decision pattern first, then generalize to other workflows.
+
+Current scaffold:
+- data/synthetic/tickets_seed.jsonl: starter synthetic examples.
+- baseline/measurement-template.csv: manual baseline capture template.
+- src/triage-output-schema.json: expected output contract for V1.
+- results/: place baseline and V1 metrics outputs here.
+
+Core pattern to prove in V1:
+- intake -> classify -> prioritize -> route -> escalate -> explain
+
+Success is not only speed:
+- Measure time reduction.
+- Measure routing quality.
+- Measure escalation quality.
+
+Next immediate steps:
+1) Run baseline sessions in blocks of 10 tickets.
+2) Complete baseline/measurement-template.csv with the interactive script.
+3) Save baseline summary in results/baseline-summary.csv.
+
+Recommended baseline workflow (interactive, no manual CSV typing):
+1) Run one focused block of 10 tickets:
+	node projects/support-triage-copilot/baseline/triage_session.js --limit 10
+2) For each ticket, the script shows subject/description, starts timer automatically,
+	asks for priority/route/escalate/notes, and writes the row into baseline/measurement-template.csv.
+3) Repeat blocks until all tickets are complete.
